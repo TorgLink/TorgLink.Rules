@@ -11,17 +11,26 @@ repositories. Edit them here, then bump the submodule pointer in each consumer.
 ## Layout
 
 ```
-rules/                      # Cursor rule files (*.mdc)
+rules/                      # Always-on Cursor project rules (*.mdc)
   git-commit-message.mdc
   project-language.mdc
   youtrack-rest-api.mdc
   youtrack-scrum.mdc
+task-lifecycle/             # Spec, tickets, bugs, features, release cycle
+  README.md
+skills/                     # Project skills (planned)
 README.md
 ```
 
 Cursor loads project rules from `.cursor/rules/*.mdc` in the open workspace.
-This repository keeps the canonical files under `rules/` so the same tree can be
-attached as a submodule without colliding with other `.cursor` content.
+This repository keeps the canonical always-on files under `rules/` so the same
+tree can be attached as a submodule without colliding with other `.cursor`
+content.
+
+`task-lifecycle/` holds process rules for technical specifications, breakdown,
+YouTrack tickets, bugs, features, and the release cycle. Add concrete `*.mdc`
+(or docs) there as they are written; bump consumer submodule pointers after
+publish.
 
 ## Use in a product repository
 
@@ -66,9 +75,10 @@ checked out by git when `core.symlinks` is enabled (recommended).
 
 ## Rule index
 
-| File | Purpose |
+| Path | Purpose |
 |------|---------|
-| `git-commit-message.mdc` | Commit message: ticket line + English bullets |
-| `project-language.mdc` | English for repository artifacts |
-| `youtrack-rest-api.mdc` | YouTrack via REST API; tokens stay local |
-| `youtrack-scrum.mdc` | SMT board and `TRL-` / `SHO-` / `SMT-` prefixes |
+| `rules/git-commit-message.mdc` | Commit message: ticket line + English bullets |
+| `rules/project-language.mdc` | English for repository artifacts |
+| `rules/youtrack-rest-api.mdc` | YouTrack via REST API; tokens stay local |
+| `rules/youtrack-scrum.mdc` | SMT board and `TRL-` / `SHO-` / `SMT-` prefixes |
+| `task-lifecycle/` | Spec / ticket / bug / feature / release process rules |
