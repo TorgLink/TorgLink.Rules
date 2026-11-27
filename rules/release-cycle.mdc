@@ -1,5 +1,5 @@
 ---
-description: Irregular release cycle — vX.Y tags, dev/pre merge gates, ticket-bound branches
+description: Irregular release cycle — RELEASE-X.Y freeze epic, vX.Y tags, dev/pre/main gates
 alwaysApply: true
 ---
 
@@ -10,26 +10,33 @@ Applies across TorgLink product repos (`TRL-` / `SHO-` / `SMT-` prefixes per `yo
 ## Cadence and ownership
 
 - Releases are **irregular** (typically every 2–8 weeks), not calendar-fixed.
-- **Release owner:** the product owner (opens `dev/X.Y`, orders or performs code freeze, cuts the release).
+- **Release owner:** the product owner (opens `dev/X.Y`, orders or performs code freeze, completes the release epic).
 - Version id is **`X.Y`** (example `0.2`). It appears in:
   - YouTrack tag **`vX.Y`** (issues included in that release set)
   - Git line branches **`dev/X.Y`** and **`pre/X.Y`** (preprod)
-  - Code-freeze epic in the **TRL** project for that version (see below)
+  - Freeze epic **summary** **`RELEASE-X.Y`** (see below)
 - The owner **creates** `dev/X.Y`. Do not invent a new `X.Y` line without the owner.
+- YouTrack issue **keys** stay normal (`TRL-123`). The freeze is identified by epic **summary** `RELEASE-X.Y`, not by a custom key.
 
-## Code freeze
+## Code freeze (`RELEASE-X.Y`)
 
 - **Who:** the release owner, **or the agent on the owner’s explicit order** (never invent a freeze).
-- **YouTrack marker:** create (or recognize) a TRL issue of type **Epic** for version `X.Y` that means **code freeze** for that line. Identify it clearly as the freeze epic for `X.Y` (summary/tag `vX.Y`; English description). The YouTrack id will be a normal `TRL-…` key — the epic *represents* version `X.Y`, it is not a literal id `TRL-X.Y`.
-- **Git action (required with the freeze epic):** create branch **`pre/X.Y`** from the current **`dev/X.Y`** tip (unless `pre/X.Y` already exists — then report and ask). Push `pre/X.Y` when the owner wants it on the remote.
-- After code freeze: do not merge new **task** / **feature** into `dev/X.Y` or `pre/X.Y`. Move leftover work to the next `vX.Y` (or ask the owner). **error** / **bugfix** may still land when needed to ship, subject to owner/QA judgment.
+- **YouTrack marker:** TRL issue of type **Epic** with summary exactly **`RELEASE-X.Y`** (example `RELEASE-0.2`). English description; tag **`vX.Y`**. That epic **is** the code freeze for version `X.Y`.
+- **Git action when freeze starts:** create **`pre/X.Y`** from the current **`dev/X.Y`** tip (if `pre/X.Y` already exists — report and ask). Push when the owner wants it on the remote.
+- **While freeze is active** (epic `RELEASE-X.Y` exists and is **not** in **Completed** / «Завершено»):
+  - Do not merge new **task** / **feature** into `dev/X.Y` or `pre/X.Y`.
+  - Move leftover feature/task work to the next `vX.Y` (or ask the owner).
+  - **error** / **bugfix** may still land on `pre/X.Y` when needed to ship, subject to owner/QA judgment.
+- **Lifting the freeze:** only by moving epic **`RELEASE-X.Y`** to **Completed** («Завершено»). Do not treat the freeze as over in any other state.
+- **Before** moving `RELEASE-X.Y` to Completed: **merge `pre/X.Y` into `main`** (PR or owner-approved merge). Do not mark the epic Completed until that merge is done (or the owner explicitly overrides).
 
 ## Phases
 
 1. **Development (`dev/X.Y`)** — integrate work for the version tagged `vX.Y`.
-2. **Code freeze** — freeze epic + create `pre/X.Y` (above).
+2. **Code freeze** — create epic `RELEASE-X.Y` + branch `pre/X.Y`.
 3. **Testing / preprod (`pre/X.Y`)** — stabilize; QA and fixes only as allowed below.
-4. **Release** — publish from the stabilized pre line (CI/release process). No new features for this `X.Y` after the release cut.
+4. **Merge to `main`** — merge `pre/X.Y` → `main`.
+5. **Complete freeze epic** — set `RELEASE-X.Y` to Completed (freeze lifted). Publish/release artifacts per CI as ordered by the owner.
 
 ## YouTrack inclusion
 
@@ -40,7 +47,7 @@ Applies across TorgLink product repos (`TRL-` / `SHO-` / `SMT-` prefixes per `yo
 | Phase | Branch | Allowed YouTrack types to merge |
 |-------|--------|-----------------------------------|
 | Development | `dev/X.Y` | `task`, `feature`, `error`, `bugfix` |
-| Preprod | `pre/X.Y` | `error`, `bugfix` only |
+| Preprod (freeze active) | `pre/X.Y` | `error`, `bugfix` only |
 
 Do not merge `feature` / `task` into `pre/X.Y` while this rule stands.
 
@@ -54,12 +61,13 @@ Do not merge `feature` / `task` into `pre/X.Y` while this rule stands.
 ## Merge targets
 
 - Default integration target during development: **`dev/X.Y`** (aligns with `task-lifecycle.mdc`).
-- Promote / merge into **`pre/X.Y`** only under preprod rules (types above).
-- Do not merge release-line work straight to `main` unless the owner’s release process says so.
+- During freeze: integrate fixes into **`pre/X.Y`** under preprod type rules.
+- End of release: **`pre/X.Y` → `main`**, then complete epic `RELEASE-X.Y`.
 
 ## Agent duties
 
-- Before proposing a PR target, check phase (`dev` vs `pre` / freeze), issue **type**, and tag **`vX.Y`**.
-- On an explicit owner order to freeze `X.Y`: ensure the TRL **Epic** (code freeze) exists, create **`pre/X.Y`** from **`dev/X.Y`**, and confirm both to the owner. Do not freeze without that order.
-- If `X.Y`, freeze status, or ticket id is unclear, **ask the owner** — do not invent versions, tags, epics, or merges.
+- Before proposing a PR target, check whether epic **`RELEASE-X.Y`** exists and whether it is still open (freeze active) or Completed (freeze lifted).
+- On an explicit owner order to freeze `X.Y`: create/ensure TRL Epic summary **`RELEASE-X.Y`**, create **`pre/X.Y`** from **`dev/X.Y`**, confirm both to the owner.
+- On an explicit owner order to finish the release: merge **`pre/X.Y` into `main`**, then move **`RELEASE-X.Y`** to Completed — not the other way around.
+- If `X.Y`, freeze status, or ticket id is unclear, **ask the owner** — do not invent versions, epics, or merges.
 - Keep PR titles/bodies and ticket updates in **English** (`project-language.mdc`).
