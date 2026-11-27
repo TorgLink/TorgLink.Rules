@@ -23,7 +23,8 @@ Applies across TorgLink product repos (`TRL-` / `SHO-` / `SMT-` prefixes per `yo
 - **Who:** the release owner, **or the agent on the owner’s explicit order** (never invent a freeze).
 - **YouTrack marker:** TRL issue of type **Epic** with summary exactly **`RELEASE-X.Y`** (example `RELEASE-0.2`). English description; tag **`vX.Y`**. That epic **is** the code freeze for version `X.Y`.
 - **Bound branch:** epic **`RELEASE-X.Y`** is tied to git branch **`pre/X.Y`** (one release ticket ↔ one pre line). Record the link on the epic (description / custom field / VCS link). Do not point `RELEASE-X.Y` at another version’s pre branch.
-- **Git action when freeze starts:** create **`pre/X.Y`** from the current **`dev/X.Y`** tip (if `pre/X.Y` already exists — report and ask). Push when the owner wants it on the remote. Attach / note **`pre/X.Y`** on the `RELEASE-X.Y` epic.
+- **Bound issues:** link **all** YouTrack issues that carry tag **`vX.Y`** to epic **`RELEASE-X.Y`** (parent/epic links or the board’s epic relation). When an issue is tagged `vX.Y` later, attach it to that epic. Do not leave `vX.Y` issues outside the release epic while the freeze epic is open.
+- **Git action when freeze starts:** create **`pre/X.Y`** from the current **`dev/X.Y`** tip (if `pre/X.Y` already exists — report and ask). Push when the owner wants it on the remote. Attach / note **`pre/X.Y`** on the `RELEASE-X.Y` epic. Link (or refresh links for) every issue tagged **`vX.Y`** to the epic.
 - **While freeze is active** (epic `RELEASE-X.Y` exists and is **not** in **Completed** / «Завершено»):
   - Do not merge new **task** / **feature** into `dev/X.Y` or `pre/X.Y`.
   - Move leftover feature/task work to the next `vX.Y` (or ask the owner).
@@ -42,6 +43,7 @@ Applies across TorgLink product repos (`TRL-` / `SHO-` / `SMT-` prefixes per `yo
 ## YouTrack inclusion
 
 - An issue is in scope for version `X.Y` only if it has tag **`vX.Y`** (or the owner explicitly retags it before merge).
+- Every `vX.Y`-tagged issue must be linked to epic **`RELEASE-X.Y`** once that epic exists (and when the tag is added afterward).
 
 ## Allowed issue types per phase
 
@@ -68,7 +70,7 @@ Do not merge `feature` / `task` into `pre/X.Y` while this rule stands.
 ## Agent duties
 
 - Before proposing a PR target, check whether epic **`RELEASE-X.Y`** exists and whether it is still open (freeze active) or Completed (freeze lifted).
-- On an explicit owner order to freeze `X.Y`: create/ensure TRL Epic summary **`RELEASE-X.Y`**, create **`pre/X.Y`** from **`dev/X.Y`**, bind **`pre/X.Y`** on that epic, confirm to the owner.
+- On an explicit owner order to freeze `X.Y`: create/ensure TRL Epic summary **`RELEASE-X.Y`**, create **`pre/X.Y`** from **`dev/X.Y`**, bind **`pre/X.Y`** on that epic, link all **`vX.Y`** issues to the epic, confirm to the owner.
 - On an explicit owner order to finish the release: merge **`pre/X.Y` into `main`**, then move **`RELEASE-X.Y`** to Completed — not the other way around.
 - If `X.Y`, freeze status, or ticket id is unclear, **ask the owner** — do not invent versions, epics, or merges.
 - Keep PR titles/bodies and ticket updates in **English** (`project-language.mdc`).
