@@ -38,7 +38,8 @@ documents are English. `task-lifecycle/tech-spec-template.md` is the Spec
 template (Markdown source for Word export).
 
 `rules/release-cycle.mdc` covers irregular releases, YouTrack tag `vX.Y`,
-`dev/X.Y` / `pre/X.Y` merge gates, and ticket-bound branches.
+code-freeze TRL Epic + `pre/X.Y`, `dev`/`pre` merge gates, and ticket-bound
+branches.
 
 `ci-cd/` is a short redirect. Scripts live in
 https://github.com/TorgLink/TorgLink.CI-CD (`scripts/`).
