@@ -1,2 +1,74 @@
 # TorgLink.Rules
-Rules &amp; guide lines &amp; code conduction for TorgLink
+
+Canonical Cursor / agent rules for the TorgLink product family
+(`TorgLink`, `ShortP2P`, `ShortP2P.LoRa`, and related repos).
+
+**Source of truth:** https://github.com/TorgLink/TorgLink.Rules
+
+Do not maintain a parallel long-lived copy of these rules inside product
+repositories. Edit them here, then bump the submodule pointer in each consumer.
+
+## Layout
+
+```
+rules/                      # Cursor rule files (*.mdc)
+  git-commit-message.mdc
+  project-language.mdc
+  youtrack-rest-api.mdc
+  youtrack-scrum.mdc
+README.md
+```
+
+Cursor loads project rules from `.cursor/rules/*.mdc` in the open workspace.
+This repository keeps the canonical files under `rules/` so the same tree can be
+attached as a submodule without colliding with other `.cursor` content.
+
+## Use in a product repository
+
+1. Add this repository as a submodule under `.cursor/TorgLink.Rules`:
+
+   ```bash
+   git submodule add https://github.com/TorgLink/TorgLink.Rules.git .cursor/TorgLink.Rules
+   git submodule update --init --recursive
+   ```
+
+2. Expose the rules to Cursor with a **directory symlink** (tracked in git):
+
+   ```text
+   .cursor/rules  ->  TorgLink.Rules/rules
+   ```
+
+   Examples:
+
+   ```bash
+   # Linux / macOS / Git Bash
+   ln -s TorgLink.Rules/rules .cursor/rules
+   ```
+
+   ```powershell
+   # Windows (Developer Mode or elevated shell for symlinks)
+   New-Item -ItemType SymbolicLink -Path .cursor\rules -Target TorgLink.Rules\rules
+   ```
+
+3. Commit `.gitmodules`, the submodule gitlink, and the `.cursor/rules` symlink.
+
+After clone, consumers still need the usual submodule init; the symlink is
+checked out by git when `core.symlinks` is enabled (recommended).
+
+## Changing a rule
+
+1. Change the `.mdc` file in this repository (`rules/`).
+2. Commit and push on `TorgLink.Rules` (ticket + English bullets, same format as
+   product repos; use the ticket for the product work that motivated the change,
+   or a dedicated rules ticket when one exists).
+3. In each product repo, update the submodule to the new commit and commit the
+   pointer bump.
+
+## Rule index
+
+| File | Purpose |
+|------|---------|
+| `git-commit-message.mdc` | Commit message: ticket line + English bullets |
+| `project-language.mdc` | English for repository artifacts |
+| `youtrack-rest-api.mdc` | YouTrack via REST API; tokens stay local |
+| `youtrack-scrum.mdc` | SMT board and `TRL-` / `SHO-` / `SMT-` prefixes |
