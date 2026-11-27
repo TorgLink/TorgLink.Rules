@@ -18,7 +18,7 @@ rules/                      # Always-on Cursor project rules (*.mdc)
   youtrack-scrum.mdc
 task-lifecycle/             # Spec, tickets, bugs, features, release cycle
   README.md
-ci-cd/                      # Shared CI/CD scripts and pipeline helpers
+ci-cd/                      # Redirect only → TorgLink.CI-CD
   README.md
 skills/                     # Project skills (planned)
 README.md
@@ -34,7 +34,8 @@ YouTrack tickets, bugs, features, and the release cycle. Add concrete `*.mdc`
 (or docs) there as they are written; bump consumer submodule pointers after
 publish.
 
-`ci-cd/` holds shared CI/CD scripts and pipeline helpers for the product family.
+`ci-cd/` is a short redirect. Scripts live in
+https://github.com/TorgLink/TorgLink.CI-CD (`scripts/`).
 
 
 ## Use in a product repository
@@ -87,4 +88,4 @@ checked out by git when `core.symlinks` is enabled (recommended).
 | `rules/youtrack-rest-api.mdc` | YouTrack via REST API; tokens stay local |
 | `rules/youtrack-scrum.mdc` | TRL board and `TRL-` / `SHO-` / `SMT-` prefixes |
 | `task-lifecycle/` | Spec / ticket / bug / feature / release process rules |
-| `ci-cd/` | Shared CI/CD scripts and pipeline helpers |
+| `ci-cd/` | Redirect to https://github.com/TorgLink/TorgLink.CI-CD |
