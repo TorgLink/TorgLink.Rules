@@ -5,7 +5,7 @@ alwaysApply: true
 
 # YouTrack issues
 
-- Scrum board: https://botticelli.youtrack.cloud/projects/SMT
+- Scrum board: https://botticelli.youtrack.cloud/projects/TRL
 - Track tasks, sprints, and status against this board unless the user names another project.
 - Issue prefixes are fixed. The repositories share one commit format; only the prefix changes:
   - TorgLink: `TRL-`

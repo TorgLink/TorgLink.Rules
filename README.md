@@ -18,6 +18,8 @@ rules/                      # Always-on Cursor project rules (*.mdc)
   youtrack-scrum.mdc
 task-lifecycle/             # Spec, tickets, bugs, features, release cycle
   README.md
+ci-cd/                      # Shared CI/CD scripts and pipeline helpers
+  README.md
 skills/                     # Project skills (planned)
 README.md
 ```
@@ -31,6 +33,9 @@ content.
 YouTrack tickets, bugs, features, and the release cycle. Add concrete `*.mdc`
 (or docs) there as they are written; bump consumer submodule pointers after
 publish.
+
+`ci-cd/` holds shared CI/CD scripts and pipeline helpers for the product family.
+
 
 ## Use in a product repository
 
@@ -80,5 +85,6 @@ checked out by git when `core.symlinks` is enabled (recommended).
 | `rules/git-commit-message.mdc` | Commit message: ticket line + English bullets |
 | `rules/project-language.mdc` | English for repository artifacts |
 | `rules/youtrack-rest-api.mdc` | YouTrack via REST API; tokens stay local |
-| `rules/youtrack-scrum.mdc` | SMT board and `TRL-` / `SHO-` / `SMT-` prefixes |
+| `rules/youtrack-scrum.mdc` | TRL board and `TRL-` / `SHO-` / `SMT-` prefixes |
 | `task-lifecycle/` | Spec / ticket / bug / feature / release process rules |
+| `ci-cd/` | Shared CI/CD scripts and pipeline helpers |
