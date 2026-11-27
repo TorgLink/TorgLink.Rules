@@ -11,6 +11,7 @@ implementation, QA, and merge into `dev/X.Y`.
 | Path | Purpose |
 |------|---------|
 | [`../rules/task-lifecycle.mdc`](../rules/task-lifecycle.mdc) | Always-on Cursor rule (stages and gates) |
+| [`../rules/release-cycle.mdc`](../rules/release-cycle.mdc) | Release cycle (`vX.Y`, `dev`/`pre` merge gates) |
 | [`tech-spec-template.md`](tech-spec-template.md) | English Markdown template for the Spec (Word export source) |
 
 The always-on rule lives under `rules/` so product repos that symlink

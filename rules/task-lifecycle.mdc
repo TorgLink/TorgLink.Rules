@@ -22,7 +22,7 @@ Applies to feature and bug work tracked on the TRL YouTrack board unless the use
 5. **Start work** — Set the YouTrack issue to **In Progress** (use the exact board state name; do not invent states). Ensure Assignee / Responsible is set; ask if empty.
 6. **Implementation** — Code and developer self-test against Spec acceptance criteria. Commits follow `git-commit-message.mdc` and issue-prefix rules.
 7. **QA** — Move the issue to **Test**. QA verifies against the Spec (not only the developer's machine narrative). Failures return to implementation with notes on the ticket.
-8. **PR and merge** — Open a PR; merge into `dev/X.Y` (not `main` unless the release process says so). PR title/body in English; reference the ticket id.
+8. **PR and merge** — Open a PR; merge into `dev/X.Y` per `release-cycle.mdc` (issue type, `vX.Y` tag, ticket-bound branch; not `main` unless the release process says so). PR title/body in English; reference the ticket id.
 
 ## Agent duties
 

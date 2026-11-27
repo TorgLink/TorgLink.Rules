@@ -17,6 +17,7 @@ rules/                      # Always-on Cursor project rules (*.mdc)
   youtrack-rest-api.mdc
   youtrack-scrum.mdc
   task-lifecycle.mdc
+  release-cycle.mdc
 task-lifecycle/             # Tech Spec template + lifecycle docs
   README.md
   tech-spec-template.md
@@ -35,6 +36,9 @@ content.
 Specification → infra → implementation → QA → PR/`dev/X.Y`). All lifecycle
 documents are English. `task-lifecycle/tech-spec-template.md` is the Spec
 template (Markdown source for Word export).
+
+`rules/release-cycle.mdc` covers irregular releases, YouTrack tag `vX.Y`,
+`dev/X.Y` / `pre/X.Y` merge gates, and ticket-bound branches.
 
 `ci-cd/` is a short redirect. Scripts live in
 https://github.com/TorgLink/TorgLink.CI-CD (`scripts/`).
@@ -90,5 +94,6 @@ checked out by git when `core.symlinks` is enabled (recommended).
 | `rules/youtrack-rest-api.mdc` | YouTrack via REST API; tokens stay local |
 | `rules/youtrack-scrum.mdc` | TRL board and `TRL-` / `SHO-` / `SMT-` prefixes |
 | `rules/task-lifecycle.mdc` | Task lifecycle + Technical Specification gates |
+| `rules/release-cycle.mdc` | Release cycle: `vX.Y`, `dev`/`pre` gates, ticket-bound branches |
 | `task-lifecycle/tech-spec-template.md` | English Spec template (Word export source) |
 | `ci-cd/` | Redirect to https://github.com/TorgLink/TorgLink.CI-CD |

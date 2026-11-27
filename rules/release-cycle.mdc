@@ -1,0 +1,57 @@
+---
+description: Irregular release cycle — vX.Y tags, dev/pre merge gates, ticket-bound branches
+alwaysApply: true
+---
+
+# Release cycle
+
+Applies across TorgLink product repos (`TRL-` / `SHO-` / `SMT-` prefixes per `youtrack-scrum.mdc`).
+
+## Cadence and ownership
+
+- Releases are **irregular** (typically every 2–8 weeks), not calendar-fixed.
+- **Release owner:** the product owner (current: repository owner / user who opens `dev/X.Y`). Only the owner declares **scope freeze** for a version and cuts the release.
+- Version id is **`X.Y`** (example `0.2`). It appears in:
+  - YouTrack tag **`vX.Y`** (issues included in that release set)
+  - Git line branches **`dev/X.Y`** and **`pre/X.Y`** (preprod)
+- The owner **creates** `dev/X.Y`. Do not invent a new `X.Y` line without the owner.
+
+## Phases
+
+1. **Development (`dev/X.Y`)** — integrate work for the version tagged `vX.Y`.
+2. **Testing / preprod (`pre/X.Y`)** — stabilize; QA and fixes only as allowed below.
+3. **Release** — publish from the stabilized pre line (CI/release process). No new features for this `X.Y` after the release cut.
+
+## YouTrack inclusion
+
+- An issue is in scope for version `X.Y` only if it has tag **`vX.Y`** (or the owner explicitly retags it before merge).
+- After **scope freeze**, do not merge new **task** / **feature** work into `dev/X.Y` or `pre/X.Y`. Move leftover work to the next `vX.Y` (or ask the owner).
+- **error** / **bugfix** may still land after freeze when needed to ship, subject to owner/QA judgment.
+
+## Allowed issue types per phase
+
+| Phase | Branch | Allowed YouTrack types to merge |
+|-------|--------|-----------------------------------|
+| Development | `dev/X.Y` | `task`, `feature`, `error`, `bugfix` |
+| Preprod | `pre/X.Y` | `error`, `bugfix` only |
+
+Do not merge `feature` / `task` into `pre/X.Y` while this rule stands.
+
+## Branches and tickets
+
+- Every branch intended to be merged **must** map to a YouTrack issue in the repo being changed (`TRL-`, `SHO-`, `SMT-`, …). Prefer names like `feature/TRL-46-…`, `error/TRL-45-…`, `bug/SHO-33-…`.
+- **No ticket → no merge** (including chore/docs/CI/submodule bumps: still use a ticket with the correct prefix).
+- **One issue, multiple branches is allowed.** Before merging to `dev/X.Y` or `pre/X.Y`, consolidate into **one** integration branch for that issue, **developer-verify** that branch, then open the PR from that single branch.
+- Do not open parallel PRs from sibling branches of the same issue into the line branch.
+
+## Merge targets
+
+- Default integration target during development: **`dev/X.Y`** (aligns with `task-lifecycle.mdc`).
+- Promote / merge into **`pre/X.Y`** only under preprod rules (types above).
+- Do not merge release-line work straight to `main` unless the owner’s release process says so.
+
+## Agent duties
+
+- Before proposing a PR target, check phase (`dev` vs `pre`), issue **type**, and tag **`vX.Y`**.
+- If `X.Y`, freeze status, or ticket id is unclear, **ask the owner** — do not invent versions, tags, or merges.
+- Keep PR titles/bodies and ticket updates in **English** (`project-language.mdc`).
