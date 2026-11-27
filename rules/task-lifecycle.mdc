@@ -1,0 +1,31 @@
+---
+description: Task lifecycle from brief through Technical Specification, QA, and merge to dev/X.Y
+alwaysApply: true
+---
+
+# Task lifecycle
+
+Applies to feature and bug work tracked on the TRL YouTrack board unless the user names another project.
+
+## Document language
+
+- All lifecycle documents are **English**: ticket text the agent writes or updates, draft and final Technical Specification (Markdown and Word), infrastructure notes, acceptance criteria, PR title and body for this flow.
+- Align with `project-language.mdc`. Chat with the user may stay in the user's language; normalize captured intent into English in the Spec and ticket.
+- Do not use the abbreviation «TZ». Use **Technical Specification** (short: **Tech Spec** / **Spec**).
+
+## Stages (in order)
+
+1. **Free-form brief** — Capture intent from the user in any form. Record goal, constraints, and open questions. Do not start implementation yet.
+2. **Draft Technical Specification** — Concrete technologies and **solution variants** (pros/cons). Mark the chosen option or ask the user to choose before locking the Spec.
+3. **Infrastructure** — What is required for **dev**, **test**, and **prod** (existing vs missing, owners, secrets, environments). Resolve blockers before the final Spec.
+4. **Final Technical Specification** — Fill `task-lifecycle/tech-spec-template.md` (English). Required sections: **Preamble**, **Problem statement**, **Technologies and solutions**, **Infrastructure**, **Responsible**. Export to Word (`.docx`) for sharing/sign-off. Attach Markdown + Word to the YouTrack issue (optional `docs/specs/` copy only if asked). **Gate:** do not move to implementation until the Spec is approved (user or named Responsible).
+5. **Start work** — Set the YouTrack issue to **In Progress** (use the exact board state name; do not invent states). Ensure Assignee / Responsible is set; ask if empty.
+6. **Implementation** — Code and developer self-test against Spec acceptance criteria. Commits follow `git-commit-message.mdc` and issue-prefix rules.
+7. **QA** — Move the issue to **Test**. QA verifies against the Spec (not only the developer's machine narrative). Failures return to implementation with notes on the ticket.
+8. **PR and merge** — Open a PR; merge into `dev/X.Y` (not `main` unless the release process says so). PR title/body in English; reference the ticket id.
+
+## Agent duties
+
+- Do not skip Spec approval (stage 4 gate) or YouTrack state updates (stages 5 and 7) when the agent has YouTrack access.
+- If the ticket id or board state name is unknown, ask before committing or changing issue state.
+- Keep Spec, ticket, and PR aligned when scope changes; update the Spec in English before expanding work.

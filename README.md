@@ -16,8 +16,10 @@ rules/                      # Always-on Cursor project rules (*.mdc)
   project-language.mdc
   youtrack-rest-api.mdc
   youtrack-scrum.mdc
-task-lifecycle/             # Spec, tickets, bugs, features, release cycle
+  task-lifecycle.mdc
+task-lifecycle/             # Tech Spec template + lifecycle docs
   README.md
+  tech-spec-template.md
 ci-cd/                      # Redirect only → TorgLink.CI-CD
   README.md
 skills/                     # Project skills (planned)
@@ -29,10 +31,10 @@ This repository keeps the canonical always-on files under `rules/` so the same
 tree can be attached as a submodule without colliding with other `.cursor`
 content.
 
-`task-lifecycle/` holds process rules for technical specifications, breakdown,
-YouTrack tickets, bugs, features, and the release cycle. Add concrete `*.mdc`
-(or docs) there as they are written; bump consumer submodule pointers after
-publish.
+`rules/task-lifecycle.mdc` is the always-on task lifecycle rule (brief → Technical
+Specification → infra → implementation → QA → PR/`dev/X.Y`). All lifecycle
+documents are English. `task-lifecycle/tech-spec-template.md` is the Spec
+template (Markdown source for Word export).
 
 `ci-cd/` is a short redirect. Scripts live in
 https://github.com/TorgLink/TorgLink.CI-CD (`scripts/`).
@@ -87,5 +89,6 @@ checked out by git when `core.symlinks` is enabled (recommended).
 | `rules/project-language.mdc` | English for repository artifacts |
 | `rules/youtrack-rest-api.mdc` | YouTrack via REST API; tokens stay local |
 | `rules/youtrack-scrum.mdc` | TRL board and `TRL-` / `SHO-` / `SMT-` prefixes |
-| `task-lifecycle/` | Spec / ticket / bug / feature / release process rules |
+| `rules/task-lifecycle.mdc` | Task lifecycle + Technical Specification gates |
+| `task-lifecycle/tech-spec-template.md` | English Spec template (Word export source) |
 | `ci-cd/` | Redirect to https://github.com/TorgLink/TorgLink.CI-CD |

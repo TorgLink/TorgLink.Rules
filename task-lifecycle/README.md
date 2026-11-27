@@ -1,23 +1,30 @@
 # Task lifecycle
 
-Rules for how work is specified, broken down, tracked, and released across the
-TorgLink product family.
+Process rules for work from a free-form brief through a **Technical Specification**,
+implementation, QA, and merge into `dev/X.Y`.
 
-Put Cursor / agent rule files here as `*.mdc` (or supporting docs) covering:
+**Document language:** English for all Specs and related written artifacts.
+(Chat with the user may stay in the user's language.)
 
-| Area | Scope |
-|------|--------|
-| Technical specification | How a TZ / brief is written, what must be present, acceptance criteria |
-| Spec breakdown | How an agent or developer analyzes a TZ before implementation |
-| Tickets | How YouTrack issues are titled, described, typed, and linked |
-| Bugs | Reproduce steps, severity, expected vs actual, fix verification |
-| Features | Scope, non-goals, rollout notes, dependencies across repos/submodules |
-| Release cycle | Branching, version bumps, submodule pointers, pre/dev/main flow, publish |
+## Files
 
-## Status
+| Path | Purpose |
+|------|---------|
+| [`../rules/task-lifecycle.mdc`](../rules/task-lifecycle.mdc) | Always-on Cursor rule (stages and gates) |
+| [`tech-spec-template.md`](tech-spec-template.md) | English Markdown template for the Spec (Word export source) |
 
-Scaffold only. Concrete rules will be added as separate files in this folder.
+The always-on rule lives under `rules/` so product repos that symlink
+`.cursor/rules` → `TorgLink.Rules/rules` load it automatically.
 
-When a file should be loaded automatically by Cursor in product workspaces,
-prefer a `*.mdc` with frontmatter (`alwaysApply` / `globs`) and keep the product
-repo submodule pointer updated after each change on `main`.
+## Stages (summary)
+
+1. Free-form brief  
+2. Draft Technical Specification (technologies + solution variants)  
+3. Infrastructure (dev / test / prod)  
+4. Final Spec (Markdown + Word) → approval gate  
+5. YouTrack **In Progress**  
+6. Implementation + developer self-test  
+7. YouTrack **Test** (QA)  
+8. PR → merge into `dev/X.Y`
+
+Do not use «TZ»; use **Technical Specification** / **Tech Spec** / **Spec**.
