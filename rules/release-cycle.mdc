@@ -78,14 +78,15 @@ When opening the PR that ships version `X.Y` to `main` (owner order to finish th
 | Title | `<TRL-NN>: Release X.Y` |
 
 - **`TRL-NN`** is the YouTrack issue key of epic **`RELEASE-X.Y`** (example: `TRL-120: Release 0.2`). Do not invent a key; take it from the epic.
-- **Body** — short English summary of **all** changes in the release, one bullet per change:
+- **Body** — generated from commit messages on `pre/X.Y` that are not yet on `main`. First line is the release epic key; then one bullet per commit bullet, prefixed with that commit’s ticket:
 
 ```text
-- change 1
-- change 2
+TRL-NN
+- TRL-ZZ: <change 1>
+- TRL-ZZ: <change 2>
 ```
 
-- Derive bullets from commits / linked `vX.Y` issues / Spec outcomes; keep each line concise. No Russian in the PR (`project-language.mdc`).
+- Take `TRL-ZZ` and `<change N>` from each commit’s message (`git-commit-message.mdc`: ticket line + English bullets). Do not invent tickets or rewrite meaning; keep lines concise. No Russian in the PR (`project-language.mdc`).
 - Do not open this PR from any branch other than `pre/X.Y`, and do not retarget it away from `main`.
 
 ## Agent duties
