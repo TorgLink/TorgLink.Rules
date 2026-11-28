@@ -95,6 +95,6 @@ checked out by git when `core.symlinks` is enabled (recommended).
 | `rules/youtrack-rest-api.mdc` | YouTrack via REST API; tokens stay local |
 | `rules/youtrack-scrum.mdc` | TRL board and `TRL-` / `SHO-` / `SMT-` prefixes |
 | `rules/task-lifecycle.mdc` | Task lifecycle + Technical Specification gates |
-| `rules/release-cycle.mdc` | Release cycle: `vX.Y`, `dev`/`pre` gates, ticket-bound branches |
+| `rules/release-cycle.mdc` | Release cycle: `vX.Y`, `dev`/`pre` gates, release PR `pre`→`main` |
 | `task-lifecycle/tech-spec-template.md` | English Spec template (Word export source) |
 | `ci-cd/` | Redirect to https://github.com/TorgLink/TorgLink.CI-CD |

@@ -1,5 +1,5 @@
 ---
-description: Irregular release cycle — RELEASE-X.Y freeze epic, vX.Y tags, dev/pre/main gates
+description: Irregular release cycle — RELEASE-X.Y freeze epic, vX.Y tags, dev/pre/main gates, release PR template
 alwaysApply: true
 ---
 
@@ -67,10 +67,31 @@ Do not merge `feature` / `task` into `pre/X.Y` while this rule stands.
 - During freeze: integrate fixes into **`pre/X.Y`** under preprod type rules.
 - End of release: **`pre/X.Y` → `main`**, then complete epic `RELEASE-X.Y`.
 
+## Release PR (`pre/X.Y` → `main`)
+
+When opening the PR that ships version `X.Y` to `main` (owner order to finish the release, or the merge step before completing `RELEASE-X.Y`):
+
+| Field | Value |
+|-------|--------|
+| Head (source) | `pre/X.Y` |
+| Base (target) | `main` |
+| Title | `<TRL-NN>: Release X.Y` |
+
+- **`TRL-NN`** is the YouTrack issue key of epic **`RELEASE-X.Y`** (example: `TRL-120: Release 0.2`). Do not invent a key; take it from the epic.
+- **Body** — short English summary of **all** changes in the release, one bullet per change:
+
+```text
+- change 1
+- change 2
+```
+
+- Derive bullets from commits / linked `vX.Y` issues / Spec outcomes; keep each line concise. No Russian in the PR (`project-language.mdc`).
+- Do not open this PR from any branch other than `pre/X.Y`, and do not retarget it away from `main`.
+
 ## Agent duties
 
 - Before proposing a PR target, check whether epic **`RELEASE-X.Y`** exists and whether it is still open (freeze active) or Completed (freeze lifted).
 - On an explicit owner order to freeze `X.Y`: create/ensure TRL Epic summary **`RELEASE-X.Y`**, create **`pre/X.Y`** from **`dev/X.Y`**, bind **`pre/X.Y`** on that epic, link all **`vX.Y`** issues to the epic, confirm to the owner.
-- On an explicit owner order to finish the release: merge **`pre/X.Y` into `main`**, then move **`RELEASE-X.Y`** to Completed — not the other way around.
+- On an explicit owner order to finish the release: open the **Release PR** (`pre/X.Y` → `main`) per the template above (or merge if the owner already approved a direct merge), then move **`RELEASE-X.Y`** to Completed — not the other way around.
 - If `X.Y`, freeze status, or ticket id is unclear, **ask the owner** — do not invent versions, epics, or merges.
 - Keep PR titles/bodies and ticket updates in **English** (`project-language.mdc`).
