@@ -78,15 +78,20 @@ When opening the PR that ships version `X.Y` to `main` (owner order to finish th
 | Title | `<TRL-NN>: Release X.Y` |
 
 - **`TRL-NN`** is the YouTrack issue key of epic **`RELEASE-X.Y`** (example: `TRL-120: Release 0.2`). Do not invent a key; take it from the epic.
-- **Body** — generated from commit messages on `pre/X.Y` that are not yet on `main`. First line is the release epic key; then one bullet per commit bullet, prefixed with that commit’s ticket:
+- **Body** — generated from commit messages on `pre/X.Y` that are not yet on `main`. First line is the release epic key. Then **group commits by ticket**: write the ticket once, then list that ticket’s changes briefly, one change per line (do not repeat the ticket on every line):
 
 ```text
 TRL-NN
-- TRL-ZZ: <change 1>
-- TRL-ZZ: <change 2>
+TRL-ZZ:
+- <change 1>
+- <change 2>
+TRL-YY:
+- <change 1>
+- <change 2>
+- <change 3>
 ```
 
-- Take `TRL-ZZ` and `<change N>` from each commit’s message (`git-commit-message.mdc`: ticket line + English bullets). Do not invent tickets or rewrite meaning; keep lines concise. No Russian in the PR (`project-language.mdc`).
+- Take `TRL-ZZ` / `TRL-YY` from each commit’s ticket line and the bullets from that commit’s message (`git-commit-message.mdc`). Merge all bullets from commits that share the same ticket under one heading. Each `- <change N>` is a **brief English paraphrase** of that commit bullet: keep the meaning, do not invent tickets or new scope, **at most 100–150 characters** per line. No Russian in the PR (`project-language.mdc`).
 - Do not open this PR from any branch other than `pre/X.Y`, and do not retarget it away from `main`.
 
 ## Agent duties
