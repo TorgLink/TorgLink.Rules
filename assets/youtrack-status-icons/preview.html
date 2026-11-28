@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>YouTrack status pictograms</title>
+  <style>
+    :root {
+      --bg: #2b2c2f;
+      --row: #1f2023;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.4 system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+    }
+    .panel {
+      width: min(360px, 100%);
+      background: var(--row);
+      border-radius: 10px;
+      padding: 8px 0;
+      box-shadow: 0 8px 32px rgba(0,0,0,.35);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+    }
+    .row:hover { background: #2a4a7a; }
+    .icon {
+      width: 24px;
+      height: 24px;
+      flex: none;
+    }
+    .icon img { width: 100%; height: 100%; display: block; }
+    .name { flex: 1; }
+    .note {
+      margin-top: 20px;
+      max-width: 360px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    h1 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 12px;
+      width: min(360px, 100%);
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <h1>Статусы · прозрачный фон</h1>
+    <div class="panel">
+      <div class="row"><span class="icon"><img src="open.svg" alt=""></span><span class="name">Open</span></div>
+      <div class="row"><span class="icon"><img src="in-progress.svg" alt=""></span><span class="name">In Progress</span></div>
+      <div class="row"><span class="icon"><img src="testing.svg" alt=""></span><span class="name">Testing</span></div>
+      <div class="row"><span class="icon"><img src="to-verify.svg" alt=""></span><span class="name">To Verify</span></div>
+      <div class="row"><span class="icon"><img src="done.svg" alt=""></span><span class="name">Done</span></div>
+      <div class="row"><span class="icon"><img src="duplicate.svg" alt=""></span><span class="name">Duplicate</span></div>
+    </div>
+    <p class="note">
+      SVG, фон прозрачный. В YouTrack у значений State обычно задаётся только цвет маркера
+      (как жёлтый квадрат с «T» у Testing), а не произвольная картинка.
+    </p>
+  </div>
+</body>
+</html>
