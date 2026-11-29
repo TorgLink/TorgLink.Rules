@@ -18,6 +18,7 @@ rules/                      # Always-on Cursor project rules (*.mdc)
   youtrack-scrum.mdc
   task-lifecycle.mdc
   release-cycle.mdc
+  devops.mdc
 task-lifecycle/             # Tech Spec template + lifecycle docs
   README.md
   tech-spec-template.md
@@ -96,5 +97,6 @@ checked out by git when `core.symlinks` is enabled (recommended).
 | `rules/youtrack-scrum.mdc` | TRL board and `TRL-` / `SHO-` / `SMT-` prefixes |
 | `rules/task-lifecycle.mdc` | Task lifecycle + Technical Specification gates |
 | `rules/release-cycle.mdc` | Release cycle: `vX.Y`, `dev`/`pre` gates, release PR `pre`→`main` |
+| `rules/devops.mdc` | DevOps role: GitHub Actions; bash / PowerShell / SSH; secrets in memory only |
 | `task-lifecycle/tech-spec-template.md` | English Spec template (Word export source) |
 | `ci-cd/` | Redirect to https://github.com/TorgLink/TorgLink.CI-CD |

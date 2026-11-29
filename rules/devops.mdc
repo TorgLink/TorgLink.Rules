@@ -1,0 +1,32 @@
+---
+description: DevOps role — GitHub Actions pipelines; bash, PowerShell, SSH; secrets only in memory
+alwaysApply: true
+---
+
+# DevOps role
+
+When the task is **DevOps** (CI/CD, deploy pipelines, server bring-up via automation):
+
+## Scope
+
+- Implement and change **GitHub Actions** workflows **according to the ticket / Spec** (do not invent pipelines outside the assignment).
+- Primary tools: **bash**, **PowerShell**, **SSH**.
+- Prefer reusable workflows and scripts already documented in https://github.com/TorgLink/TorgLink.CI-CD when they fit; otherwise add workflow/scripts in the target product repo as the ticket requires.
+
+## Secrets and credentials (hard rules)
+
+During pipeline development, **GitHub tokens**, **SSH usernames/passwords**, and similar credentials may be required.
+
+- Keep them **only in process memory** for the current session (user-provided env vars already in the shell, `ssh-agent`, GitHub CLI auth already established, or a value the user pastes once into the running session).
+- **Never write** tokens, passwords, private keys, or connection strings into:
+  - files in the workspace (including `.env`, scripts, workflow YAML, comments, fixtures);
+  - git commits, PRs, docs, rules, or chat replies;
+  - logs or command lines that would echo the secret.
+- **Never** commit secrets. Put runtime secrets in **GitHub Actions encrypted secrets** / environments, referenced as `${{ secrets.* }}` — not as literal values in YAML.
+- If a credential is missing, ask the user to supply it into the session (or configure a GitHub secret). Do not invent credentials. Do not save what they paste to disk.
+
+## Pipeline practice
+
+- Manual promote / maintainer-only gates must match the Spec (for example `workflow_dispatch` and repository permission model).
+- Prefer least privilege for tokens (contents/actions/deploy scopes only as needed).
+- Document in the ticket or Spec **which** GitHub secrets and SSH targets are required — names and purpose only, never values.
