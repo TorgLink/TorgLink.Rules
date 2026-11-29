@@ -13,6 +13,13 @@ When the task is **DevOps** (CI/CD, deploy pipelines, server bring-up via automa
 - Primary tools: **bash**, **PowerShell**, **SSH**.
 - Prefer reusable workflows and scripts already documented in https://github.com/TorgLink/TorgLink.CI-CD when they fit; otherwise add workflow/scripts in the target product repo as the ticket requires.
 
+## Target repositories (required)
+
+- Before writing or changing a pipeline, **ask the user for the full HTTPS URL(s) of the target GitHub repository(ies)** the workflow will build, clone, checkout, or deploy from (example: `https://github.com/TorgLink/ShortP2P`).
+- Do not assume org/name, default branch, or mirror remotes if the ticket does not state them.
+- Record the confirmed URL(s) in the ticket / Spec (names and links only — never tokens).
+- Use those URLs consistently in workflow inputs, clone steps, and docs.
+
 ## Secrets and credentials (hard rules)
 
 During pipeline development, **GitHub tokens**, **SSH usernames/passwords**, and similar credentials may be required.
@@ -30,3 +37,4 @@ During pipeline development, **GitHub tokens**, **SSH usernames/passwords**, and
 - Manual promote / maintainer-only gates must match the Spec (for example `workflow_dispatch` and repository permission model).
 - Prefer least privilege for tokens (contents/actions/deploy scopes only as needed).
 - Document in the ticket or Spec **which** GitHub secrets and SSH targets are required — names and purpose only, never values.
+- Do **not** change server SSH passwords unless the ticket explicitly orders it.
